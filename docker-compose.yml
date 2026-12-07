@@ -1,0 +1,16 @@
+# Party game: zero-dependency Node server, source bind-mounted.
+# server.js reads this install's private settings (public address) from .env in this folder,
+# and the questions, names, pictures and venue WiFi from theme/. Neither is committed; deploy.sh copies both.
+services:
+  kingdom-clash:
+    image: node:22-alpine
+    container_name: kingdom-clash
+    restart: unless-stopped
+    working_dir: /app
+    command: node server.js
+    environment:
+      PORT: "8420"
+    ports:
+      - "8420:8420"
+    volumes:
+      - ./:/app

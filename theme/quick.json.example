@@ -1,0 +1,14 @@
+{
+  "emoji": [
+    { "a": "Snowman", "c": ["⛄", "❄️🥕🧣"] },
+    { "a": "Birthday party", "c": ["🎂🎈", "🎁🎉🥳"] }
+  ],
+  "quote": [
+    { "a": "Neil Armstrong", "c": ["“That's one small step for man, one giant leap for mankind.”", "The first person on the Moon"] },
+    { "a": "Abraham Lincoln", "c": ["“Four score and seven years ago…”", "A US president"] }
+  ],
+  "guess": [
+    { "q": "How many keys are on a standard piano?", "a": 88, "unit": "keys" },
+    { "q": "How tall is the Eiffel Tower, in feet?", "a": 1083, "unit": "feet" }
+  ]
+}
