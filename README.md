@@ -76,3 +76,7 @@ The game remote-controls the Spotify app on the Mac (Spotify Connect, Premium ne
 8. The tabs (Home, Survey, Forbidden, Lightning, Scores) and the "Put on the TV" buttons stay available as a manual fallback, so you can never get stuck.
 
 There is no fixed number of rounds: keep playing while unplayed content remains. Home has "Reset used content" and "New game (reset scores)" (both confirm).
+
+## License
+
+[MIT](LICENSE): free to use, copy, change and share, for any purpose, as long as the license notice stays with the code. It covers the code in this repository, not anyone's theme content (questions, pictures, music), which is never committed. `public/vendor/qrcode.js` is a separate MIT-licensed library by Kazuhiko Arase and keeps its own notice.
