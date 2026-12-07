@@ -2,11 +2,11 @@
 
 A self-hosted family party game show for teams. A TV shows the game, a host runs it from a phone or laptop, and a clue-giver uses their phone for Forbidden Words. Zero npm dependencies (Node 22+).
 
-The subject of the night (Disney, sports, video games...) comes entirely from a **theme**: the `theme/` folder holds the title, team names, game names and rules, every question and card, the pictures and the playlists. The code is the same for every theme. Themes are not committed; see [theme/README.md](theme/README.md).
+The subject of the night (Disney, sports, video games...) comes entirely from a **theme**: the `theme/` folder holds the title, team names, game names and rules, every question and card, the pictures, the playlists and the venue's WiFi. The code is the same for every theme. Themes are not committed; see [theme/README.md](theme/README.md) for the file formats and [AGENTS.md](AGENTS.md) for how to make a whole new theme (written for AI agents, useful for people too).
 
 ## Set up
 
-    cp .env.example .env                 # private settings: WiFi, public address, deploy target
+    cp .env.example .env                 # private settings: public address, deploy target, Plex
     for f in theme/*.example; do [ -e "${f%.example}" ] || cp "$f" "${f%.example}"; done
     node server.js                       # PORT=8420 by default
 
@@ -18,8 +18,8 @@ The server **will not start** with an incomplete theme. It lists each missing fi
 
 | File | Holds |
 |------|-------|
-| `.env` | WiFi name and password, the public address, the Spotify Client ID, where to deploy. Start from `.env.example`. |
-| `theme/*` (except `README.md` and `*.example`) | The theme: titles, questions, pictures, playlists |
+| `.env` | The public address, the Spotify Client ID, where to deploy, the Plex server for the screenshot tool. Start from `.env.example`. |
+| `theme/*` (except `README.md` and `*.example`) | The theme: titles, questions, pictures, playlists, the venue's WiFi name and password |
 | `spotify.json` | The Spotify sign-in (written by `spotify-login.js`) |
 | `state.json` | Scores and what has been played. Restarting resumes the game. |
 
@@ -34,9 +34,11 @@ The server **will not start** with an incomplete theme. It lists each missing fi
 ## Settings (`.env`)
 
 - `PUBLIC_URL` e.g. `http://192.168.50.10:8420`: the address phones should use. The TV QR codes and printed links are built from it (falls back to the address the TV page was opened on). Set it when the TV browses via `localhost`.
-- `WIFI_SSID`, `WIFI_PASS`: shown as a join-the-WiFi QR code when the host asks for it.
 - `SPOTIFY_CLIENT_ID`: used by `node spotify-login.js`.
 - `DEPLOY_HOST`, `DEPLOY_DIR`: where `./deploy.sh` copies the game.
+- `PLEX_URL`, `PLEX_TOKEN`: the Plex server `tools/plex_screenshots.py` reads playlists from (the token only if Plex asks for one).
+
+The venue's WiFi (shown as a join-the-WiFi QR code when the host asks for it) is part of the theme: `wifi` in `theme/theme.json`.
 - `PORT` (default 8420).
 
 QR codes are generated in the browser from `public/vendor/qrcode.js` (qrcode-generator by Kazuhiko Arase, MIT); no network calls. Fonts are bundled in `public/fonts/`.
@@ -47,6 +49,16 @@ QR codes are generated in the browser from `public/vendor/qrcode.js` (qrcode-gen
     ./deploy.sh --logs   # ...then follows the server log
 
 `state.json` and `spotify.json` live only on the NAS and are left alone.
+
+## Name That Frame pictures
+
+`tools/plex_screenshots.py` takes sharp, well-lit 1080p screenshots spread through each video (it skips logos and credits, crops black bars and tone-maps HDR), named the way the game expects. Python 3.9+ and ffmpeg (`brew install ffmpeg`); no Python packages.
+
+    tools/plex_screenshots.py --list                                          # your Plex video playlists
+    tools/plex_screenshots.py "The List" --format jpg --out-dir theme/art/frames  # every video in a playlist
+    tools/plex_screenshots.py --video match.mp4 --name "1999 Final" --format jpg --out-dir theme/art/frames
+
+See `tools/plex_screenshots.py --help` for the rest.
 
 ## Spotify (Name That Tune and background music)
 

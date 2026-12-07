@@ -1,7 +1,7 @@
 # The theme folder
 
 Everything that makes a game night about one subject lives here: the title, team names, game
-names and rules, every question, card and picture, and the Spotify playlists. The code is the same
+names and rules, every question, card and picture, the Spotify playlists and the venue's WiFi. The code is the same
 for every theme, so a Disney night, a sports night and a video-game night differ only in this
 folder.
 
@@ -18,7 +18,7 @@ without starting the server:
 
 | File | What it holds |
 |------|---------------|
-| `theme.json` | The words on screen: titles, default teams, each game's name, icon, tagline and rules, and Spotify playlists |
+| `theme.json` | The words on screen: titles, default teams, each game's name, icon, tagline and rules, WiFi, and Spotify playlists |
 | `survey.json` | Survey rounds (`rounds`) and Lightning Round questions (`lightning`) |
 | `forbidden.json` | Forbidden Words cards (`cards`) |
 | `quick.json` | Emoji (`emoji`), Who Said It? (`quote`) and Closest Guess (`guess`) |
@@ -40,6 +40,7 @@ To start a new theme from the examples (copies only files that don't exist yet):
   - `tagline`: a short line under the game's name (not needed for `lightning`).
   - For `frame`: `item` and `items`, the word for one answer and many answers (e.g. `movie`, `movies`).
   - For `emoji`: `item`, the word for one answer (e.g. `movie`).
+- `wifi` (optional): `{ "ssid", "password" }` for the venue's WiFi. The host can put it on the TV as a join-the-WiFi QR code. Leave `ssid` empty (or leave `wifi` out) to turn that off; use `"password": ""` for an open network. Only the server reads it; it is never in the page code.
 - `spotify` (optional): `backgroundPlaylist` and `tunePlaylist` links. They are used until the host saves different ones on the host page. Use playlists you made yourself; Spotify hides its own playlists from apps.
 
 ### survey.json
@@ -77,7 +78,8 @@ pictures you have the right to use.
 | `music.mp3` (or `.m4a`, `.ogg`, `.wav`) | Replaces the built-in background music loop |
 | `frames/` | Pictures for Name That Frame (below) |
 
-**Name That Frame** pictures go in `art/frames/`. The file name is the answer, and a number at the
+**Name That Frame** pictures go in `art/frames/`. `tools/plex_screenshots.py` makes them from a Plex
+playlist or from video files (see the main README). The file name is the answer, and a number at the
 end orders the clues: `Golden Gate Bridge 1.jpg`, `Golden Gate Bridge 2.jpg` and
 `Golden Gate Bridge 3.jpg` are three clues for the answer "Golden Gate Bridge".
 

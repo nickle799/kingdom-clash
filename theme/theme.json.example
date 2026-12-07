@@ -102,6 +102,10 @@
       ]
     }
   },
+  "wifi": {
+    "ssid": "",
+    "password": ""
+  },
   "spotify": {
     "backgroundPlaylist": "",
     "tunePlaylist": ""

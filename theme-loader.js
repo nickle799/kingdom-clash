@@ -88,6 +88,11 @@ function loadTheme(dir, label) {
         }
         Object.keys(t.games).filter(k => !GAME_KINDS.includes(k)).forEach(k => c.warn('games.' + k, 'is not a game this version knows (expected one of ' + GAME_KINDS.join(', ') + '); ignored'));
       }
+      // the venue's WiFi, shown as a join-the-WiFi QR code on the TV when the host asks
+      if (t.wifi !== undefined && c.obj(t.wifi, 'wifi')) {
+        if (typeof t.wifi.ssid !== 'string') c.bad('wifi.ssid', t.wifi.ssid === undefined ? 'is missing (expected the network name, or "" to turn the WiFi QR off)' : 'must be the network name, or "" to turn the WiFi QR off');
+        if (t.wifi.password !== undefined && typeof t.wifi.password !== 'string') c.bad('wifi.password', 'must be some text, or "" for an open network');
+      }
       if (t.spotify !== undefined && c.obj(t.spotify, 'spotify')) {
         ['backgroundPlaylist', 'tunePlaylist'].forEach(k => {
           const v = t.spotify[k];

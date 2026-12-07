@@ -10,4 +10,5 @@ state.json.tmp
 !/theme/README.md
 
 node_modules
+__pycache__/
 .DS_Store

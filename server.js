@@ -7,7 +7,7 @@ const path = require('path');
 const { loadTheme, formatProblems, summary, frameAnswer } = require('./theme-loader');
 
 const ROOT = __dirname;
-// .env (never committed) holds this install's private settings: WiFi password, public address.
+// .env (never committed) holds this install's private settings: public address, deploy target.
 // KEY=value lines, # comments, optional quotes; values already set in the environment win. See .env.example.
 function loadEnv(file) {
   for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
@@ -17,7 +17,7 @@ function loadEnv(file) {
   }
 }
 try { loadEnv(path.join(ROOT, '.env')); }
-catch (e) { if (e.code === 'ENOENT') console.log('[config] no .env file: WiFi QR off, links use the TV page address (see .env.example)'); else { console.error('[config] could not read .env: ' + e.message); process.exit(1); } }
+catch (e) { if (e.code === 'ENOENT') console.log('[config] no .env file: links use the TV page address (see .env.example)'); else { console.error('[config] could not read .env: ' + e.message); process.exit(1); } }
 
 const PORT = Number(process.env.PORT) || 8420;
 const PUB = path.join(ROOT, 'public');
@@ -51,8 +51,9 @@ function useTheme(r) {
   useTheme(r);
   if (process.argv.includes('--check')) { console.log('[theme] OK'); process.exit(0); }
 }
-// what the pages need from theme.json (served as /theme.js)
-function publicTheme() { const t = Object.assign({}, THEME); delete t.spotify; return t; }
+// what the pages need from theme.json (served as /theme.js); WiFi goes out through /api/config
+function publicTheme() { const t = Object.assign({}, THEME); delete t.spotify; delete t.wifi; return t; }
+function wifi() { const w = THEME.wifi; return w && w.ssid ? { ssid: w.ssid, pass: w.password || '' } : null; }
 
 
 // ---------------------------------------------------------------- spotify
@@ -796,7 +797,7 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
-  if (p === '/api/config' && req.method === 'GET') return sendJson(res, 200, { publicUrl: PUBLIC_URL, wifi: process.env.WIFI_SSID ? { ssid: process.env.WIFI_SSID, pass: process.env.WIFI_PASS || '' } : null });
+  if (p === '/api/config' && req.method === 'GET') return sendJson(res, 200, { publicUrl: PUBLIC_URL, wifi: wifi() });
 
   // the theme's words for the pages (loaded by every page before common.js)
   if (p === '/theme.js' && req.method === 'GET') return send(res, 200, 'window.KC_THEME = ' + JSON.stringify(publicTheme()) + ';\n', { 'Content-Type': MIME['.js'] });
