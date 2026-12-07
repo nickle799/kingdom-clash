@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-page="Clue-giver">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Clue-giver</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+html, body { height: 100%; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; }
+#app { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); gap: 10px; min-height: 0; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 14px; border: 2px solid var(--tc, var(--gold)); background: rgba(255,255,255,.08); font-weight: 600; }
+.bar .t { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold); } .bar .t.urgent { color: var(--bad); }
+.bar .sc { font-size: 1.3rem; font-weight: 700; color: var(--tc); }
+.word { text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.1rem, 11.5vw, 3.8rem); line-height: 1.1; padding: 14px 8px; color: #ffe08a; text-shadow: 0 2px 0 #7a4a10, 0 0 18px rgba(246,196,83,.45); border: 2px solid var(--gold) !important; background: linear-gradient(180deg, rgba(60,30,130,.7), rgba(20,10,64,.8)) !important; overflow-wrap: anywhere; }
+.forb { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; flex: 1; min-height: 0; grid-auto-rows: 1fr; }
+.forb li { display: flex; align-items: center; background: linear-gradient(90deg, #b3202f, #e0394b); border-left: 10px solid #ffd0d5; border-radius: 10px; padding: 0 14px; font-size: clamp(1.3rem, 6.2vw, 2rem); font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .02em; }
+.btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.btns .btn { font-size: 1.15rem; min-height: 4.4rem; font-weight: 700; }
+.btns .btn.got { grid-column: 1 / 4; min-height: 5.5rem; font-size: 1.7rem; }
+.wait { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.wait .big { font-size: 2rem; font-weight: 600; } .wait .em { font-size: 4rem; } .wait .nm { font-size: 1.6rem; color: var(--tc); font-weight: 700; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); } .dot.ok { background: var(--good); }
+.conn { position: absolute; top: 4px; right: 6px; z-index: 5; font-size: .7rem; opacity: .7; }
+.last { opacity: .8; font-size: 1.1rem; }
+.bar { background: rgba(255,255,255,.85); } .bar .t { color: #5e2199; }
+.word { color: #5e2199 !important; text-shadow: none !important; background: linear-gradient(180deg,#fffdf6,#ffeef8) !important; }
+.forb li { background: linear-gradient(90deg, #e8334a, #ff6b7d); }
+html, body { height: 100dvh; }
+#app { gap: 8px; }
+.bar { padding: 5px 10px; font-size: .9rem; } .bar .t { font-size: 1.25rem; } .bar .sc { font-size: 1.05rem; }
+.word { font-size: clamp(1.5rem, 7.5vw, 2.6rem); padding: 10px 8px; }
+.forb { flex: 0 1 auto; grid-auto-rows: minmax(0, 3rem); gap: 5px; }
+.forb li { font-size: clamp(1rem, 4.6vw, 1.45rem); border-left-width: 7px; padding: 0 12px; overflow-wrap: anywhere; line-height: 1.05; }
+.btn.skip { margin-top: auto; min-height: 3.6rem; font-size: 1.2rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="conn"><i class="dot" id="dot"></i></div>
+<div id="app"></div>
+<script src="theme.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  KC.mountSky({ stars: 30, lite: true });
+  const app = document.getElementById('app'); const esc = KC.esc;
+  let S = null, lastKey = '';
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-do]'); if (!b) return;
+    if (navigator.vibrate) navigator.vibrate(25);
+    KC.act(b.dataset.do);
+  });
+  function render() {
+    if (!S) return;
+    const f = S.forbidden, t = S.teams[f.team], run = f.status === 'running' && f.card;
+    document.body.className = 'team' + f.team;
+    let h;
+    if (run) {
+      h = '<div class="bar"><span>' + t.emoji + ' ' + esc(t.name) + '</span><span class="t" id="tm"></span><span class="sc">' + f.score + '</span></div>' +
+        '<div class="word panel">' + esc(f.card.word) + '</div>' +
+        '<ul class="forb">' + f.card.forbidden.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>' +
+        '<button class="btn skip" data-do="fb_skip">&#8631; Skip</button>';
+    } else if (f.status === 'done') {
+      h = '<div class="wait"><div class="em">&#8987;</div><div class="big">Time&rsquo;s up!</div><div class="nm">' + t.emoji + ' ' + esc(t.name) + ' scored ' + f.total + '</div><div class="last">Waiting for the next turn&hellip;</div></div>';
+    } else {
+      h = '<div class="wait"><div class="em">&#127984;</div><div class="big">Waiting for the next turn&hellip;</div><div class="last">Up next</div><div class="em" style="font-size:3rem">' + t.emoji + '</div><div class="nm">' + esc(t.name) + '</div></div>';
+    }
+    const key = h + '|' + (run ? f.card.id : '');
+    if (key !== lastKey) { app.innerHTML = h; lastKey = key; }
+  }
+  function tick() {
+    const tm = document.getElementById('tm');
+    if (tm && S && S.forbidden.endsAt) { const r = KC.remaining(S.forbidden.endsAt); tm.textContent = Math.ceil(r) + 's'; tm.classList.toggle('urgent', r <= 10); }
+  }
+  setInterval(tick, 200);
+  KC.connect({ onState: s => { S = s; render(); tick(); }, onStatus: ok => document.getElementById('dot').classList.toggle('ok', ok) });
+})();
+</script>
+</body>
+</html>

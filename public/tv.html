@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-page="TV">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body class="tv">
+<div id="bgArt" data-art="background"></div>
+<div id="screen">
+<header id="scorebar" class="hidden">
+  <div class="sb-team teamA" id="sbA"><span class="av sb-emoji" data-art="team-a"><span class="emo"></span></span><span class="sb-name"></span><span class="sb-score">0</span></div>
+  <div class="sb-bench" id="sbL"></div>
+  <div class="sb-mid" id="sbMid">
+    <div class="sb-mid-label" id="sbMidLabel" data-theme="title"></div>
+    <div class="sb-mid-val" id="sbMidVal"></div>
+  </div>
+  <div class="sb-bench" id="sbR"></div>
+  <div class="sb-team teamB" id="sbB"><span class="sb-score">0</span><span class="sb-name"></span><span class="av sb-emoji" data-art="team-b"><span class="emo"></span></span></div>
+</header>
+
+<main id="stage">
+  <!-- LOBBY / HOME -->
+  <section class="phase" id="ph-lobby">
+    <div class="home-frame gilt orn"><div class="art-layer hero" id="homeHero" data-art="home"></div></div>
+    <div class="home">
+      <div class="home-main">
+        <div class="crown"><svg class="crown-svg" viewBox="0 0 120 96" aria-hidden="true"><use href="#kc-crown"/></svg></div>
+        <h1 class="display title foil" data-t="" data-theme="showTitle"></h1>
+        <div class="subtitle script"><svg class="fl" viewBox="0 0 160 24"><use href="#kc-flourish"/></svg><span data-theme="showSubtitle"></span><svg class="fl r" viewBox="0 0 160 24"><use href="#kc-flourish"/></svg></div>
+        <div class="lobby-teams">
+          <div class="lobby-team teamA" id="lbA"><span class="av lt-emoji" data-art="team-a"><span class="emo"></span></span><div class="lt-name"></div></div>
+          <div class="vs display"><span>VS</span></div>
+          <div class="lobby-team teamB" id="lbB"><span class="av lt-emoji" data-art="team-b"><span class="emo"></span></span><div class="lt-name"></div></div>
+        </div>
+        <div class="game-cards" id="gameCards">
+          <div class="gcard gilt orn" data-game="survey"><div class="art-layer" data-art="survey"></div><div class="g-icon" data-theme="games.survey.icon"></div><div class="g-title display" data-theme="games.survey.name"></div><div class="g-tag" data-theme="games.survey.tagline"></div></div>
+          <div class="gcard gilt orn" data-game="forbidden"><div class="art-layer" data-art="forbidden"></div><div class="g-icon" data-theme="games.forbidden.icon"></div><div class="g-title display" data-theme="games.forbidden.name"></div><div class="g-tag" data-theme="games.forbidden.tagline"></div></div>
+        </div>
+        <div class="join-line">Clue-giver page: <span id="joinCard"></span></div>
+      </div>
+      <div class="home-qr">
+        <div class="qr-wrap"><div class="qr-tile" id="qrHost"></div></div>
+        <div class="qr-cap">Host: scan to control &#x1F4F1;</div>
+        <div class="qr-url" id="joinHost"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUND PICK -->
+  <section class="phase" id="ph-pick">
+    <div class="pick panel orn">
+      <div class="art-layer" id="pickArt" data-art="survey"></div>
+      <div class="pick-in"><div class="pick-rays"></div>
+        <div class="pick-icon" id="pickIcon"></div>
+        <h2 class="display pick-game foil" id="pickGame" data-t=""></h2>
+        <div class="display pick-round foil" id="pickRound" data-t=""></div>
+        <div class="pick-sub" id="pickSub"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="phase" id="ph-rules">
+    <div class="rules panel orn">
+      <div class="art-layer" id="rulesArt" data-art="survey"></div>
+      <div class="rules-icon" id="rulesIcon"></div>
+      <h2 class="display rules-title foil" id="rulesTitle" data-t=""></h2>
+      <ol class="rules-list" id="rulesList"></ol>
+    </div>
+  </section>
+
+  <!-- SURVEY -->
+  <section class="phase" id="ph-survey">
+    <div class="sv-wrap">
+      <div class="sv-q" id="svQ"><span id="svQText"></span></div>
+      <div class="sv-board" id="svBoard"></div>
+      <div class="sv-foot">
+        <div class="strikes" id="svStrikes"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+        <div class="sv-award" id="svAward"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORBIDDEN -->
+  <section class="phase" id="ph-forbidden">
+    <div class="fb" id="fb">
+      <div class="fb-left">
+        <div class="fb-up panel orn sm" id="fbUp"><div class="fb-up-label">Now playing</div><span class="av fb-up-emoji" data-art="team-a"><span class="emo"></span></span><div class="fb-up-name display"></div></div>
+        <div class="fb-score panel orn sm"><div class="fb-score-label" id="fbScoreLabel">Turn score</div><div class="fb-score-val" id="fbScore">0</div></div>
+      </div>
+      <div class="fb-center">
+        <div class="ring-wrap" id="fbRingWrap">
+          <div class="ring-glow"></div>
+          <div class="ring-runes"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.6" fill="none" stroke="url(#kcg)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.1 3.1"/><circle cx="50" cy="50" r="49.4" fill="none" stroke="rgba(246,196,83,.45)" stroke-width=".35"/></svg></div>
+          <svg viewBox="0 0 100 100" class="ring">
+            <defs><linearGradient id="kcRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f6c453"/><stop offset="1" stop-color="#ffd980"/></linearGradient>
+            <linearGradient id="kcRingR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#ff4d5e"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>
+            <circle class="ring-bg" cx="50" cy="50" r="44"/>
+            <circle class="ring-fg" id="fbRing" cx="50" cy="50" r="44" transform="rotate(-90 50 50)"/>
+          </svg>
+          <div class="ring-orbit"><i></i><i></i><i></i></div>
+          <div class="ring-spark" id="fbSpark"><i></i></div>
+          <div class="ring-num" id="fbNum">60</div>
+        </div>
+        <div class="fb-status" id="fbStatus"></div>
+      </div>
+      <div class="fb-right panel orn sm">
+        <div class="fb-qr" id="fbQrBox"><div class="qr-tile" id="qrCard"></div><div class="qr-side"><div class="qr-cap" id="qrCardCap"></div><div class="qr-url" id="qrCardUrl"></div></div></div>
+        <div class="fb-words-head" id="fbWordsHead">Words</div>
+        <div class="fb-words" id="fbWords"></div>
+      </div>
+      <div class="fb-summary panel orn" id="fbSummary">
+        <div class="sum-label">Time&rsquo;s up!</div>
+        <div class="sum-team" id="sumTeam"></div>
+        <div class="sum-total" id="sumTotal">0</div>
+        <div class="sum-sub" id="sumSub"></div>
+        <div class="sum-words" id="sumWords"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTNING -->
+  <section class="phase" id="ph-lightning">
+    <div class="lt" id="lt">
+      <div class="lt-grid" id="ltGrid"></div>
+      <div class="lt-foot panel orn sm">
+        <div class="lt-foot-team" id="ltTeam"></div>
+        <div class="lt-bar"><div class="lt-bar-fill" id="ltBar"></div><div class="lt-bar-mark">200</div></div>
+        <div class="lt-total"><span class="lt-total-label">Total</span> <span id="ltTotal">0</span></div>
+        <div class="lt-bonus" id="ltBonus"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCOREBOARD -->
+  <section class="phase" id="ph-scoreboard">
+    <div class="board2">
+      <div class="round-banner" id="roundBanner"><span id="roundBannerT">Round complete</span></div>
+      <h2 class="display board-title foil" id="boardTitle" data-t="The Scoreboard">The Scoreboard</h2>
+      <div class="board-cards" id="boardCards"></div>
+      <div class="board-diff" id="boardDiff"></div>
+    </div>
+  </section>
+
+  <!-- NAME THAT TUNE -->
+  <section class="phase" id="ph-tune">
+    <div class="tune">
+      <div class="tune-main panel orn">
+        <div class="tune-head"><span class="display tune-title foil" id="tuneTitle" data-t="" data-theme="games.tune.name"></span><span class="tune-n" id="tuneN"></span></div>
+        <div class="tune-stage" id="tuneStage">
+          <div class="tune-eq" id="tuneEq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tune-msg" id="tuneMsg"></div>
+          <div class="tune-reveal" id="tuneReveal"><div class="tune-song display" id="tuneSong"></div><div class="tune-from" id="tuneFrom"></div></div>
+        </div>
+        <div class="tune-bar"><i id="tuneBar"></i></div>
+      </div>
+      <div class="tune-teams" id="tuneTeams"></div>
+    </div>
+  </section>
+
+  <!-- NAME THAT FRAME -->
+  <section class="phase" id="ph-frame">
+    <div class="frm">
+      <div class="frm-head"><span class="display frm-title foil" data-t="" data-theme="games.frame.name"></span><span class="tune-n" id="frmN"></span></div>
+      <div class="frm-body"><div class="frm-pic gilt"><div class="frm-img" id="frmImg"></div><div class="frm-ans" id="frmAns"></div><div class="frm-empty" id="frmEmpty"></div></div><div class="frm-side"><div class="frm-worth panel"><div class="frm-worth-l" id="frmClue"></div><div class="frm-worth-v" id="frmWorth"></div><div class="frm-worth-s">points</div><div class="tune-bar"><i id="frmBar"></i></div><div class="frm-worth-n" id="frmNext"></div></div><div class="frm-thumbs" id="frmThumbs"></div></div></div>
+      <div class="tune-teams" id="frmTeams"></div>
+    </div>
+  </section>
+
+  <!-- QUICK GAMES: emoji movies / who said it / closest guess -->
+  <section class="phase" id="ph-quiz">
+    <div class="frm">
+      <div class="frm-head"><span class="display frm-title foil" id="qzTitle" data-t=""></span><span class="tune-n" id="qzN"></span></div>
+      <div class="frm-body"><div class="qz-main gilt"><div class="qz-clues" id="qzClues"></div><div class="frm-ans" id="qzAns"></div></div><div class="frm-side"><div class="frm-worth panel" id="qzWorthBox"><div class="frm-worth-l" id="qzClue"></div><div class="frm-worth-v" id="qzWorth"></div><div class="frm-worth-s">points</div><div class="tune-bar"><i id="qzBar"></i></div><div class="frm-worth-n" id="qzNext"></div></div></div></div>
+      <div class="tune-teams" id="qzTeams"></div>
+    </div>
+  </section>
+
+  <!-- WINNER -->
+  <section class="phase" id="ph-winner">
+    <div class="win orn" id="win">
+      <div class="art-layer win-art" data-art="winner"></div>
+      <div class="win-crown"><svg class="crown-svg" viewBox="0 0 120 96" aria-hidden="true"><use href="#kc-crown"/></svg></div>
+      <div class="win-label script" data-theme="winnerLabel"></div>
+      <span class="av win-emoji" id="winAv" data-art="team-a"><span class="emo" id="winEmoji"></span></span>
+      <div class="win-name-wrap"><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><i class="spk s4"></i><i class="spk s5"></i><h1 class="display win-name foil" id="winName" data-t=""></h1></div>
+      <div class="win-score" id="winScore"></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<div id="wifi"><div class="wifi-card gilt orn"><div class="display wifi-t foil" data-t="Join the WiFi">Join the WiFi</div><div class="wifi-row"><div class="qr-tile" id="qrWifi"></div><div class="wifi-info"><div class="wifi-l">Point your camera at the code</div><div class="wifi-l2">or join by hand</div><div class="wifi-k">Network</div><div class="wifi-v" id="wifiSsid"></div><div class="wifi-k">Password</div><div class="wifi-v" id="wifiPass"></div></div></div></div></div>
+<div id="splash"><div class="splash-in"><div class="display splash-t foil" id="splashT" data-t=""></div><div class="splash-s" id="splashS"></div></div></div>
+<div id="wipe"></div>
+<div id="strikeOverlay"></div>
+<div id="wrongFlash">&#x2716;</div>
+<canvas id="fxcanvas"></canvas>
+<div id="unlock"><div class="unlock-card"><div class="unlock-crown"><svg class="crown-svg" viewBox="0 0 120 96" aria-hidden="true"><use href="#kc-crown"/></svg></div><div class="display unlock-title foil" data-t="" data-theme="showTitle"></div><button class="unlock-btn" id="unlockBtn">Tap to start show &#x1F50A;</button><div><button class="fs-btn" id="fsBtn">&#x26F6; Fullscreen (F)</button></div></div></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="theme.js"></script>
+<script src="common.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Private to this install (see .env.example)
+.env
+spotify.json
+state.json
+state.json.tmp
+
+# The theme: only the examples and README are committed (see theme/README.md)
+/theme/*
+!/theme/*.example
+!/theme/README.md
+
+node_modules
+.DS_Store

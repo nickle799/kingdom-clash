@@ -1,0 +1,84 @@
+{
+  "rounds": [
+    {
+      "id": "s01",
+      "question": "Name something people do on a long car trip.",
+      "answers": [
+        { "text": "Sleep", "points": 30, "aliases": ["Nap"] },
+        { "text": "Sing", "points": 22, "aliases": [] },
+        { "text": "Play games", "points": 18, "aliases": [] },
+        { "text": "Eat snacks", "points": 15, "aliases": [] },
+        { "text": "Ask “are we there yet?”", "points": 9, "aliases": [] }
+      ]
+    },
+    {
+      "id": "s02",
+      "question": "Name a food you eat at a birthday party.",
+      "answers": [
+        { "text": "Cake", "points": 40, "aliases": [] },
+        { "text": "Pizza", "points": 25, "aliases": [] },
+        { "text": "Ice cream", "points": 18, "aliases": [] },
+        { "text": "Chips", "points": 9, "aliases": [] },
+        { "text": "Hot dogs", "points": 5, "aliases": [] }
+      ]
+    }
+  ],
+  "lightning": [
+    {
+      "id": "l01",
+      "question": "Name a color of the rainbow.",
+      "answers": [
+        { "text": "Red", "points": 30 },
+        { "text": "Blue", "points": 22 },
+        { "text": "Green", "points": 18 },
+        { "text": "Yellow", "points": 12 },
+        { "text": "Orange", "points": 9 },
+        { "text": "Purple", "points": 7 }
+      ]
+    },
+    {
+      "id": "l02",
+      "question": "Name an animal you'd see on a farm.",
+      "answers": [
+        { "text": "Cow", "points": 32 },
+        { "text": "Pig", "points": 24 },
+        { "text": "Horse", "points": 18 },
+        { "text": "Chicken", "points": 14 },
+        { "text": "Sheep", "points": 8 }
+      ]
+    },
+    {
+      "id": "l03",
+      "question": "Name a breakfast food.",
+      "answers": [
+        { "text": "Eggs", "points": 30 },
+        { "text": "Pancakes", "points": 24 },
+        { "text": "Cereal", "points": 20 },
+        { "text": "Bacon", "points": 14 },
+        { "text": "Toast", "points": 9 }
+      ]
+    },
+    {
+      "id": "l04",
+      "question": "Name something with wheels.",
+      "answers": [
+        { "text": "Car", "points": 35 },
+        { "text": "Bike", "points": 25 },
+        { "text": "Bus", "points": 15 },
+        { "text": "Skateboard", "points": 12 },
+        { "text": "Train", "points": 8 }
+      ]
+    },
+    {
+      "id": "l05",
+      "question": "Name a sport played with a ball.",
+      "answers": [
+        { "text": "Soccer", "points": 30 },
+        { "text": "Basketball", "points": 25 },
+        { "text": "Baseball", "points": 18 },
+        { "text": "Football", "points": 15 },
+        { "text": "Tennis", "points": 9 }
+      ]
+    }
+  ]
+}

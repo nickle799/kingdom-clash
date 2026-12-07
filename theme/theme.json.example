@@ -1,0 +1,109 @@
+{
+  "title": "Game Night Clash",
+  "tagline": "Family trivia showdown",
+  "showTitle": "The Big Family Game Show",
+  "showSubtitle": "Family Game Night",
+  "winnerLabel": "Champions of the Night",
+  "teams": [
+    { "name": "Team Red", "emoji": "🔴" },
+    { "name": "Team Blue", "emoji": "🔵" },
+    { "name": "Team Green", "emoji": "🟢" },
+    { "name": "Team Gold", "emoji": "🟡" }
+  ],
+  "games": {
+    "survey": {
+      "name": "The Big Survey",
+      "icon": "📋",
+      "tagline": "Guess the top answers on the board",
+      "rules": [
+        "We asked a hundred people. Guess the top answers on the board!",
+        "Face-off: one player from each team. The better answer wins control of the round.",
+        "The team in control keeps guessing. Three strikes and the other team gets one steal guess!",
+        "The host is the referee. The bank goes to whoever earns it - and some rounds count double or triple!"
+      ]
+    },
+    "forbidden": {
+      "name": "Forbidden Words",
+      "icon": "🤐",
+      "tagline": "Describe it without saying it",
+      "rules": [
+        "The clue-giver sees a secret word on their phone. Everyone else guesses!",
+        "Describe it any way you like, but never say the forbidden words listed under it.",
+        "Got it: +10 points. Forbidden word slips out: −10. Skip: no penalty.",
+        "Rack up as many words as you can before the clock runs out!"
+      ]
+    },
+    "lightning": {
+      "name": "Lightning Round",
+      "icon": "⚡",
+      "rules": [
+        "Two players from one team. Five quick-fire questions each.",
+        "Player 1 has 20 seconds. Player 2 has 25 seconds and may not repeat Player 1’s answers!",
+        "Answers stay hidden until the big reveal. No peeking!",
+        "Reach 200 points together and win a 300-point bonus!"
+      ]
+    },
+    "tune": {
+      "name": "Name That Tune",
+      "icon": "🎵",
+      "tagline": "Mystery songs from Spotify",
+      "rules": [
+        "The host plays the first few seconds of a song.",
+        "First team to shout the song title wins the points.",
+        "Name the artist as well for a bonus!",
+        "Wrong guess? The other teams get a chance to steal."
+      ]
+    },
+    "frame": {
+      "name": "Name That Picture",
+      "icon": "🖼️",
+      "tagline": "Blurry pictures come into focus",
+      "item": "picture",
+      "items": "pictures",
+      "rules": [
+        "A blurry picture appears. Shout out what it is as soon as you know it!",
+        "Every few seconds another picture of the same thing arrives as an extra clue.",
+        "Get it on the first picture for 30 points, the second for 20, the third for 10.",
+        "Wrong guess? No penalty - keep watching for the next clue."
+      ]
+    },
+    "emoji": {
+      "name": "Emoji Puzzles",
+      "icon": "🧩",
+      "tagline": "Guess the phrase from emoji",
+      "item": "puzzle",
+      "rules": [
+        "A phrase appears, spelled out in emoji. Shout it out as soon as you know it!",
+        "After a few seconds a second row of emoji arrives as an extra clue.",
+        "First clue: 30 points. With the extra clue: 20.",
+        "The host is the referee. Wrong guess? Keep trying!"
+      ]
+    },
+    "quote": {
+      "name": "Who Said It?",
+      "icon": "💬",
+      "tagline": "Famous lines",
+      "rules": [
+        "A famous line appears on the screen.",
+        "Shout out who said it.",
+        "A hint arrives after a few seconds. No hint: 30 points. With the hint: 20.",
+        "The host is the referee."
+      ]
+    },
+    "guess": {
+      "name": "Closest Guess",
+      "icon": "🎯",
+      "tagline": "Every team plays at once",
+      "rules": [
+        "Every team plays at once. A question with a number for an answer appears.",
+        "Talk it over quietly and write down one guess per team.",
+        "Everyone holds up their answer at the same time.",
+        "The closest team wins 20 points. A tie? Both teams score!"
+      ]
+    }
+  },
+  "spotify": {
+    "backgroundPlaylist": "",
+    "tunePlaylist": ""
+  }
+}

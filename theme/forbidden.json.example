@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "id": "f001",
+      "word": "Pizza",
+      "forbidden": ["Cheese", "Slice", "Italy", "Pepperoni", "Delivery"],
+      "category": "Food",
+      "difficulty": 1
+    },
+    {
+      "id": "f002",
+      "word": "Elephant",
+      "forbidden": ["Trunk", "Big", "Gray", "Africa", "Ears"],
+      "category": "Animals",
+      "difficulty": 1
+    },
+    {
+      "id": "f003",
+      "word": "Birthday",
+      "forbidden": ["Cake", "Candles", "Party", "Age", "Presents"],
+      "category": "Things",
+      "difficulty": 2
+    }
+  ]
+}

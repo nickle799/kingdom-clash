@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-page="Host">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Host</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="host.css">
+</head>
+<body class="ctl">
+<header class="top"><div class="wrap">
+  <div class="scores" id="hScores"></div>
+  <div class="meta"><span><i class="dot" id="dot"></i><span id="conn">Connecting&hellip;</span></span><span>TV: <b id="tvPhase">-</b> <button class="btn sm gold" style="min-height:2em;padding:.15em .7em" data-a='{"type":"go_home"}' data-goto="setup">&#127968; Home</button></span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="setup">Home</button><button data-tab="survey">Survey</button><button data-tab="forbidden">Forbidden</button><button data-tab="scores">Scores</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div id="next"></div>
+  <section class="tab" id="t-setup">
+    <div class="card panel"><h3>Choose a game</h3><div class="stack" id="games"></div></div>
+    <div class="card panel"><h3>Who&rsquo;s playing this round?</h3><div id="matchSetup"></div></div>
+    <div class="card panel"><h3>Teams</h3><div class="stack" id="teamsBox"></div><div id="teamsFoot" style="margin-top:8px"></div></div>
+    <div class="card panel"><h3>&#127925; Spotify</h3><div id="spBox"></div></div>
+    <div class="card panel"><h3>TV background</h3><div class="grid2" id="bgBox"></div></div>
+    <div class="card panel"><h3>Put on the TV</h3><div class="grid2" id="tvBtns"></div></div>
+    <div class="card panel"><h3>Game</h3><div class="stack" id="gameBox"></div></div>
+    <div class="card panel"><h3>Sound check (TV)</h3><div class="grid4">
+      <button class="btn sm" data-a='{"type":"fx","kind":"ding"}'>Ding</button><button class="btn sm" data-a='{"type":"fx","kind":"buzzer"}'>Buzzer</button>
+      <button class="btn sm" data-a='{"type":"fx","kind":"strike"}'>Strike</button><button class="btn sm" data-a='{"type":"fx","kind":"gong"}'>Gong</button>
+      <button class="btn sm" data-a='{"type":"fx","kind":"fanfare"}'>Fanfare</button><button class="btn sm" data-a='{"type":"fx","kind":"fireworks"}'>Fireworks</button>
+      <button class="btn sm" data-a='{"type":"fx","kind":"whoosh"}'>Whoosh</button><button class="btn sm" data-a='{"type":"fx","kind":"thud"}'>Thud</button>
+    </div></div>
+  </section>
+
+  <section class="tab" id="t-survey">
+    <div id="svActive"></div>
+    <div class="card panel"><h3>Who&rsquo;s playing this round?</h3><div id="matchSurvey"></div></div>
+    <div class="card panel"><h3>Pick a round</h3>
+      <div class="row" style="margin-bottom:8px"><span class="muted">Multiplier</span><div class="grid3" style="flex:1" id="mults"></div></div>
+      <div id="svNext" style="margin-bottom:8px"></div>
+      <div id="svList" class="stack"></div>
+    </div>
+    <div class="card panel hint"><b>You are the referee.</b> Face-off &rarr; mark who&rsquo;s in control &rarr; reveal right answers, Strike wrong ones &rarr; after 3 strikes tap Steal for the other team&rsquo;s one guess &rarr; award the bank to whoever earned it.</div>
+  </section>
+
+  <section class="tab" id="t-forbidden"><div id="fbBox"></div></section>
+  <section class="tab" id="t-lightning"><div id="ltBox"></div></section>
+
+  <section class="tab" id="t-scores">
+    <div id="scoreBox"></div>
+    <div class="card panel"><h3>TV</h3><div class="grid2"><button class="btn gold" data-a='{"type":"set_phase","phase":"scoreboard"}'>Show scoreboard</button><button class="btn gold" data-a='{"type":"set_phase","phase":"winner"}'>Crown winner</button></div></div>
+  </section>
+</main>
+<nav class="dock" id="dock" aria-label="WiFi and music"></nav>
+<script src="theme.js"></script>
+<script src="common.js"></script>
+<script src="host.js"></script>
+</body>
+</html>
