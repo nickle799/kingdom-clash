@@ -104,7 +104,7 @@ function loadTheme(dir, label) {
     }
   }
 
-  // ---- survey.json: Royal Survey rounds and Lightning Round questions
+  // ---- survey.json: Survey rounds and Lightning Round questions
   let survey = [], lightning = [];
   if (raw['survey.json'] !== undefined) {
     const s = raw['survey.json'], c = checker('survey.json');

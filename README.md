@@ -2,7 +2,7 @@
 
 A self-hosted family party game show for teams. A TV shows the game, a host runs it from a phone or laptop, and a clue-giver uses their phone for Forbidden Words. Zero npm dependencies (Node 22+).
 
-The subject of the night (Disney, sports, video games...) comes entirely from a **theme**: the `theme/` folder holds the title, team names, game names and rules, every question and card, the pictures, the playlists and the venue's WiFi. The code is the same for every theme. Themes are not committed; see [theme/README.md](theme/README.md) for the file formats and [AGENTS.md](AGENTS.md) for how to make a whole new theme (written for AI agents, useful for people too).
+The subject of the night (movies, sports, video games...) comes entirely from a **theme**: the `theme/` folder holds the title, team names, game names and rules, every question and card, the pictures, the playlists and the venue's WiFi. The code is the same for every theme. Themes are not committed; see [theme/README.md](theme/README.md) for the file formats and [AGENTS.md](AGENTS.md) for how to make a whole new theme (written for AI agents, useful for people too).
 
 ## Set up
 

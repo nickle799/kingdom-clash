@@ -4,7 +4,7 @@ Take high-quality 1080p screenshots of videos: every video in a Plex playlist,
 or video files you point it at. These are the Name That Frame pictures.
 
 Each video gets 3 screenshots by default, named after the movie and its year:
-    Frozen (2013) 1.png, Frozen (2013) 2.png, Frozen (2013) 3.png
+    Movie Title (2013) 1.png, Movie Title (2013) 2.png, Movie Title (2013) 3.png
 The game shows the file name (without the number) as the answer.
 
 They go into a zip by default, or straight into a folder with --out-dir:
@@ -209,7 +209,7 @@ def safe_name(s: str) -> str:
 
 
 def display_title(v: ET.Element) -> str:
-    """"Frozen (2013)" for movies, "Show - S01E02 - Title" for TV episodes."""
+    """"Movie Title (2013)" for movies, "Show - S01E02 - Title" for TV episodes."""
     if v.get("type") == "episode":
         show = v.get("grandparentTitle", "")
         season, ep = v.get("parentIndex"), v.get("index")
@@ -233,7 +233,7 @@ def to_item(v: ET.Element) -> Item:
 
 
 def name_from_file(path: str) -> str:
-    """"Frozen (2013) {imdb-tt2294629} [1080p].mkv" -> "Frozen (2013)"; "the.big.match.mp4" -> "the big match"."""
+    """"Movie Title (2013) {imdb-tt0000000} [1080p].mkv" -> "Movie Title (2013)"; "the.big.match.mp4" -> "the big match"."""
     stem = os.path.splitext(os.path.basename(path))[0]
     stem = re.sub(r"\s*(\{[^}]*\}|\[[^\]]*\])", "", stem)  # Plex/scene tags
     if " " not in stem:

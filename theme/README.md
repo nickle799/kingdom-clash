@@ -2,7 +2,7 @@
 
 Everything that makes a game night about one subject lives here: the title, team names, game
 names and rules, every question, card and picture, the Spotify playlists and the venue's WiFi. The code is the same
-for every theme, so a Disney night, a sports night and a video-game night differ only in this
+for every theme, so a movie night, a sports night and a video-game night differ only in this
 folder.
 
 Only this README and the `*.example` files are committed. Your real theme files are git-ignored,

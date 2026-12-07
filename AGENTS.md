@@ -5,7 +5,7 @@ teams, questions, cards, pictures, music, WiFi), sometimes **changing the code**
 
 The game is a self-hosted family game show. A TV shows it (`/tv.html`), a host runs it from a phone
 (`/host.html`), and a clue-giver's phone shows Forbidden Words cards (`/card.html`). The code is the
-same for every subject. A Disney night and a sports night differ only in the `theme/` folder.
+same for every subject. A movie night and a sports night differ only in the `theme/` folder.
 
 ## Rules that always apply
 
@@ -13,8 +13,8 @@ same for every subject. A Disney night and a sports night differ only in the `th
    `theme/*.example`), `.env`, `spotify.json` and `state.json` are git-ignored. Never `git add -f`
    them, and never commit images, video or audio anywhere in the repo. Check `git status` before
    every commit.
-2. **Keep the code free of any subject.** No Disney, sports or game words in `server.js` or
-   `public/`. Anything on screen that should change with the subject belongs in `theme.json`
+2. **Keep the code free of any subject.** No character, team, movie or game names in `server.js`
+   or `public/`. Anything on screen that should change with the subject belongs in `theme.json`
    (see "Adding a theme setting" below).
 3. **No npm dependencies.** The server must run on Node 20 and up. The Mac's `/usr/local/bin/node`
    is 20.11 and the container is `node:22`, so don't use newer APIs such as `process.loadEnvFile`.
@@ -87,8 +87,8 @@ See `theme/README.md` for every field. Tips:
 
 - **Keep names short.** Game names sit on TV cards and host buttons: 1 to 3 words. The `icon` is
   one emoji. Taglines are under about 40 characters.
-- **Name the games for the subject**, e.g. "Royal Survey" for a princess night or "Locker Room
-  Survey" for sports. `forbidden`, `lightning`, `quote` and `guess` can keep their usual names.
+- **Name the games for the subject**, e.g. "Locker Room Survey" for a sports night or "Player
+  Poll" for video games. `forbidden`, `lightning`, `quote` and `guess` can keep their usual names.
 - **`item` and `items`** are the nouns the host buttons use: `frame.item` "movie" gives "Next
   movie", and for video games use "game"/"games". `emoji.item` is the same idea.
 - **Rules must match the scoring built into the code.** Reword them for the subject, but keep
@@ -108,7 +108,7 @@ See `theme/README.md` for every field. Tips:
 **Survey rounds** (`rounds`, ids `s01`, `s02`, ...). Aim for **40 or more**: a night uses 10 to
 15, and played rounds are remembered across nights.
 
-- Write fun, opinion-style prompts about the subject: "Name a Pixar character who would be the
+- Write fun, opinion-style prompts about the subject: "Name a video game character who would be the
   worst roommate." Don't write trivia with one right answer, and don't write yes/no questions.
 - Give **5 to 8 answers** (5 or 7 is typical). The board shows up to 8.
 - **Points are how many of 100 people said it.** Make the top answer 22 to 40, keep each answer
@@ -120,7 +120,7 @@ See `theme/README.md` for every field. Tips:
 
 **Lightning questions** (`lightning`, ids `l01`, ...). Aim for **15 or more** (at least 5).
 
-- Ask broad, instant questions that anyone can answer in 2 seconds: "Name a Disney villain."
+- Ask broad, instant questions that anyone can answer in 2 seconds: "Name a video game villain."
   "Name an NFL team."
 - Give 5 to 7 answers with points totalling about 92 to 99, using the same top-heavy curve.
 
@@ -130,17 +130,17 @@ Aim for **100 or more** cards (ids `f001`, ...).
 
 - `word`: something the youngest player knows, such as a character, place, object or catchphrase.
 - `forbidden`: **exactly 5** words, the five most obvious clues anyone would reach for first. For
-  "Simba", that's Lion, King, Mufasa, Cub, Pride Rock.
+  "Touchdown", that's Football, Score, End zone, Six, Points.
 - Make about 85% easy (`difficulty` 1) and the rest a bit harder (2).
 - `category` and `difficulty` are for your own organizing. They aren't shown on screen.
 
 ### 5. `quick.json`: Emoji, Who Said It?, Closest Guess
 
-- **`emoji`** (aim for about 50): `{ "a": "Finding Nemo", "c": ["🐠🔍🌊", "🦈🐢🦷"] }`. Use exactly 2
+- **`emoji`** (aim for about 50): `{ "a": "Super Bowl", "c": ["🏈🏆🏟️", "📺🍗🎤"] }`. Use exactly 2
   rows of 3 to 4 emoji. The first row is the essence; the second is extra help. Use only common
   emoji that look the same on iPhone and Android, and never spell the answer out.
 - **`quote`** (aim for 60 or more):
-  `{ "a": "Olaf — Frozen", "c": ["“Some people are worth melting for.”", "A snowman said it"] }`.
+  `{ "a": "Dorothy — The Wizard of Oz", "c": ["“There’s no place like home.”", "A girl from Kansas said it"] }`.
   - The answer is "Who — Source". The first clue is the line in curly quotes.
   - The hint is "A ___ said it" and must not name them.
   - Keep lines short and famous, and check them word for word.
